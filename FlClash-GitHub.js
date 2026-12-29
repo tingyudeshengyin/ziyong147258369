@@ -1,11 +1,11 @@
-// GitHub 远程规则版。导入后，三份名单由 FlClash 定期下载。
+// GitHub 远程规则版。四份名单每10分钟自动更新，也支持手动刷新。
 // 仓库首次上传使用 main 分支。若实际分支不同，修改下面的 branch。
 const repository = {
   owner: 'tingyudeshengyin',
   name: 'ziyong147258369',
   branch: 'main',
 };
-const refreshSeconds = 600;
+const refreshSeconds = 600; // 每10分钟自动更新，也可随时手动刷新。
 // 首次成功下载前的备用规则，远程名单加载成功后由远程内容接管。
 const initialRules = {
   "websites": [
@@ -77,6 +77,27 @@ const initialRules = {
     "ai.fanke2026.xyz",
     "taitanai.cc",
     "sorryios.net"
+  ],
+  "keywords": [
+    "DOMAIN-KEYWORD,google",
+    "DOMAIN-KEYWORD,gmail",
+    "DOMAIN-KEYWORD,youtube",
+    "DOMAIN-KEYWORD,facebook",
+    "DOMAIN-KEYWORD,twitter",
+    "DOMAIN-KEYWORD,instagram",
+    "DOMAIN-KEYWORD,whatsapp",
+    "DOMAIN-KEYWORD,telegram",
+    "DOMAIN-KEYWORD,github",
+    "DOMAIN-KEYWORD,blogspot",
+    "DOMAIN-KEYWORD,dropbox",
+    "DOMAIN-KEYWORD,wikipedia",
+    "DOMAIN-KEYWORD,pinterest",
+    "DOMAIN-KEYWORD,discord",
+    "DOMAIN-KEYWORD,openai",
+    "DOMAIN-KEYWORD,anthropic",
+    "DOMAIN-KEYWORD,netflix",
+    "DOMAIN-KEYWORD,spotify",
+    "DOMAIN-KEYWORD,amazon"
   ]
 };
 
@@ -204,11 +225,13 @@ const main = (config) => {
   });
   config['rule-providers'] = {
     '自定义代理域名': remoteProvider('proxy-domains.txt', 'domain', initialRules.websites),
+    '自定义代理关键词': remoteProvider('proxy-keywords.txt', 'classical', initialRules.keywords),
     '自定义代理应用': remoteProvider('proxy-apps.txt', 'classical', initialRules.applications),
     '自定义FakeIP过滤': remoteProvider('fake-ip-filter.txt', 'domain', initialRules.fakeIp),
   };
   config.rules = [
     'RULE-SET,自定义代理域名,代理出口',
+    'RULE-SET,自定义代理关键词,代理出口',
     'RULE-SET,自定义代理应用,代理出口',
     'MATCH,DIRECT',
   ];
