@@ -1,48 +1,46 @@
 # FlClash GitHub 远程规则
 
-仓库为 `tingyudeshengyin/ziyong147258369`。这份脚本使用 `main` 分支根目录里的三份 TXT，FlClash 每 600 秒更新一次。规则集下载通过“代理出口”选中的节点完成。
+仓库为 `tingyudeshengyin/ziyong147258369`，使用 `main` 分支。四份名单每 10 分钟自动更新，也可在 FlClash 中手动刷新。下载使用“代理出口”选中的节点。
 
-## 首次上传
+## 本次需要上传的文件
 
-将下面四个文件上传到仓库根目录，保存到 `main` 分支。
+新增 `proxy-keywords.txt`，并用本包的 `FlClash-GitHub.js` 替换 GitHub 中的同名脚本。这一步完成后，新增关键词只需要编辑 GitHub 名单，保存提交后手动刷新，或等待自动更新。
 
-- `proxy-domains.txt`，网站走代理。
-- `proxy-apps.txt`，应用走代理。
-- `fake-ip-filter.txt`，返回真实 IP 的域名。
-- `FlClash-GitHub.js`，首次导入使用的远程版脚本。
+## 四份名单
 
-这份 README 可一并上传，方便以后查看说明。
+| 文件 | 内容格式 | 效果 |
+| --- | --- | --- |
+| proxy-domains.txt | `+.example.com` | 该域名及其子域名走代理 |
+| proxy-keywords.txt | `DOMAIN-KEYWORD,google` | 域名包含该关键词时走代理 |
+| proxy-apps.txt | `PROCESS-NAME,ChatGPT.exe` | 指定程序的连接走代理 |
+| fake-ip-filter.txt | `example.com` 或 `+.example.com` | 匹配域名返回真实 IP |
 
-仓库当前尚为空。如果第一次提交后实际分支名称为其他名称，把脚本顶部 `repository.branch` 改成实际分支名称，再导入脚本。
+关键词名单已加入原订阅的 19 个词。`google` 可以匹配 `googleapis.com`、`googlevideo.com` 和 `googleusercontent.com`，`github` 可以匹配 `githubusercontent.com`。关键词在整个域名中查找，也会命中其他包含该字符串的域名。
 
-## 导入 FlClash
+空行与行首 `#` 注释会被忽略。逗号使用英文逗号。
 
-在“配置资源 → 脚本”中新建脚本，完整粘贴 `FlClash-GitHub.js` 并保存。回到节点订阅的“扩展”页，选择这个脚本并立即应用。
+## 使用
 
-保持“规则”模式及虚拟网卡开启。在“代理出口”里选地区，再到该地区组手动选具体节点。当前订阅的旧附加规则应禁用，让两份代理名单决定连接出口。若 DNS 页面设置过“Fake-IP 过滤”字段覆写，取消该项覆写。
+在 FlClash“配置资源 → 脚本”中新建或编辑脚本，完整填入新版 `FlClash-GitHub.js`。在节点订阅的“扩展”中选择它并立即应用，保持“规则”模式和虚拟网卡开启。
 
-网站或程序任意一项命中代理名单就走代理，其他连接全部直连。Fake-IP 过滤让命中域名返回真实 IP，连接路线仍由代理名单决定。
+在“代理出口”里手动选择地区，再进入地区组手动选具体节点。本脚本使用订阅中的 `proxies` 节点列表，适用于当前星辰加速订阅类型。
 
-## 日常维护
+为使脚本控制分流，需要禁用当前订阅使用的旧附加规则。DNS 页面若启用了“Fake-IP过滤”字段的界面覆写，取消该项覆写，改由脚本关联的名单控制。
 
-打开 GitHub 中对应的 TXT，点击编辑，修改后提交保存。等 FlClash 下一次更新，或在规则集页面手动刷新，再使用新连接检查“请求”中的规则与出口。
+匹配顺序为网站域名、域名关键词、应用，最后 `MATCH,DIRECT`。前三项任意一项命中即走代理，全部未命中则直连。所有地区组都是手动选择。
 
-网站名单每行使用 `+.example.com`，包含域名本身和所有子域名。省略协议、端口和网址路径。
+Fake-IP 过滤控制 DNS 返回的地址。连接的出口继续由代理名单决定。
 
-应用名单每行使用 `PROCESS-NAME,ChatGPT.exe`，其中逗号为英文逗号。程序名以“请求”的来源进程名为准。
+## 日常修改与换电脑
 
-Fake-IP 名单填 `example.com` 时精确匹配，填 `+.example.com` 时同时匹配子域名。
+在 GitHub 编辑对应 TXT 并提交。每 10 分钟自动尝试更新一次，需要立即使用时可手动更新规则集，再用新连接检查“请求”的规则与出口。
 
-空行以及以 `#` 开头的整行注释会被忽略。
+新电脑添加自己的节点订阅，再导入并关联同一个脚本，即可从这些固定网址读取名单。
 
-本远程版使用 FlClash 内核原生的 TXT 格式，更新名单时直接编辑 GitHub 文件即可。离线便携包中的生成器仍适用于离线版本。
+脚本包含 56 条网站、19 条关键词、2 条应用和 6 条 Fake-IP 过滤规则作为首次下载前的备用内容。远程下载成功后由远程名单接管，后续更新失败时继续沿用已加载内容。
 
-## 换电脑
+## 检查范围
 
-先添加自己的节点订阅，再导入同一份 `FlClash-GitHub.js` 并选择应用。此后该电脑从相同地址读取名单。
+已检查脚本执行、19 条关键词格式、Google API 和 GitHub 资源域名匹配、其余连接直连、手动分组、远程地址以及 600 秒更新参数。新关键词文件仍需上传 GitHub，实际更新与连接出口需应用后验证。
 
-脚本携带当前 56 条网站、2 条应用和 6 条 Fake-IP 过滤规则，作为首次成功下载前的备用内容。加载远程名单后由远程内容接管，后续更新失败时沿用已加载的规则。GitHub 保存后，实际更新还受下载成功与缓存状态影响，以规则集的更新结果和新连接记录为准。
-
-此版本已检查脚本执行、URL、备用规则、更新周期以及跨电脑缓存路径处理。三份远程文件在上传前仍不可下载，发布后需要再次核对直链内容。
-
-实现依据为 [Mihomo 远程规则集配置](https://wiki.metacubex.one/config/rule-providers/) 和 [FlClash 内核规则集定义](https://github.com/concord-net/concord/blob/main/crates/config/src/provider.rs)。
+依据 [Mihomo classical 规则集格式](https://wiki.metacubex.one/config/rule-providers/content/) 和 [规则集更新配置](https://wiki.metacubex.one/config/rule-providers/)。
