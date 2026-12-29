@@ -1,0 +1,7 @@
+# 这些域名返回真实 IP。每行一个域名，支持 +.域名 覆盖子域名。
+dns.msftncsi.com
+www.msftncsi.com
+www.msftconnecttest.com
+ai.fanke2026.xyz
+taitanai.cc
+sorryios.net

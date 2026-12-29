@@ -1,0 +1,62 @@
+# 每行一个域名，使用 +.域名 的格式，覆盖主域名和所有子域名。
+# 例如要添加 ChatGPT，在下一行单独填 +.chatgpt.com，行首不要加 #。
+# 域名省略 https://、路径和端口。请使用 UTF-8 保存。
+# 从原有附加规则迁入的代理域名
++.microsoft.com
+# 从星辰加速订阅提取的明确域名
++.apps.apple.com
++.itunes.apple.com
++.blobstore.apple.com
++.t.co
++.x.com
++.twimg.com
++.fb.me
++.fbcdn.net
++.youtu.be
++.ytimg.com
++.gstatic.com
++.ggpht.com
++.googlevideo.com
++.v2ex.com
++.medium.com
++.reddit.com
++.redd.it
++.imgur.com
++.pixiv.net
++.nytimes.com
++.nyt.com
++.bbc.com
++.bbc.co.uk
++.steamcommunity.com
++.twitch.tv
++.vimeo.com
++.tumblr.com
++.linkedin.com
++.licdn.com
++.mega.nz
++.archive.org
++.wikimedia.org
++.soundcloud.com
+# 从订阅关键词核对后补充的官网域名及产品入口
++.google.com
++.gmail.com
++.youtube.com
++.facebook.com
++.twitter.com
++.instagram.com
++.whatsapp.com
++.telegram.org
++.github.com
++.blogspot.com
++.blogger.com
++.dropbox.com
++.wikipedia.org
++.pinterest.com
++.discord.com
++.openai.com
++.chatgpt.com
++.anthropic.com
++.claude.ai
++.netflix.com
++.spotify.com
++.amazon.com
