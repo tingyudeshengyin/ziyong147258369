@@ -5,7 +5,7 @@ const repository = {
   name: 'ziyong147258369',
   branch: 'main',
 };
-const refreshSeconds = 600; // 每10分钟自动更新，也可随时手动刷新。
+const refreshSeconds = 86400; // 每24小时自动更新，也可随时手动刷新。
 // 首次成功下载前的备用规则，远程名单加载成功后由远程内容接管。
 const initialRules = {
   "websites": [
