@@ -41,4 +41,3 @@
 +.blogger.com
 +.chatgpt.com
 +.claude.ai
-+.ip19999.com
