@@ -50,8 +50,6 @@ if exist "%CLASH_DIR%\etag-cache" (
 echo [完成] 已清理 !COUNT! 个规则缓存文件。
 echo.
 echo 下一步操作：
-echo   1. 切回 FlClash 仪表盘，关闭代理开关后再重新打开。
-echo   2. 重开后会立刻从 GitHub 拉取最新名单。
-echo   3. 如某个网页仍走旧线路，请刷新或重开该标签页。
+echo  在「配置」页点一下 「同步」（因为缓存已经被清掉了，同步重载配置时会立刻重新从 GitHub 下载）
 echo.
 pause
