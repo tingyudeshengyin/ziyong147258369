@@ -38,25 +38,6 @@
 +.wikimedia.org
 +.soundcloud.com
 # 从订阅关键词核对后补充的官网域名及产品入口
-+.google.com
-+.gmail.com
-+.youtube.com
-+.facebook.com
-+.twitter.com
-+.instagram.com
-+.whatsapp.com
-+.telegram.org
-+.github.com
-+.blogspot.com
 +.blogger.com
-+.dropbox.com
-+.wikipedia.org
-+.pinterest.com
-+.discord.com
-+.openai.com
 +.chatgpt.com
-+.anthropic.com
 +.claude.ai
-+.netflix.com
-+.spotify.com
-+.amazon.com
