@@ -42,3 +42,5 @@
 +.chatgpt.com
 +.claude.ai
 +.metaaivm.com
++.ua5v.com
++.cloudflare.com
