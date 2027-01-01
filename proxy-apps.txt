@@ -1,3 +1,4 @@
 # 每行填写 PROCESS-NAME,程序名.exe，例如 PROCESS-NAME,ChatGPT.exe
 PROCESS-NAME,ChatGPT.exe
 PROCESS-NAME,Codex.exe
+PROCESS-NAME,Antigravity.exe
